@@ -54,9 +54,12 @@ DEFAULTS = {
     "poly_c": -9.90,
 }
 
-# Custom colour palette (Black Cherry & Cream Vanilla)
-BLACK_CHERRY = "#5D0703"
-CREAM_VANILLA = "#EEDCC8"
+# Custom colour palette (Navy, Teal, Sky Blue, Beige, White)
+NAVY = "#2F4156"
+TEAL = "#567C8D"
+SKY_BLUE = "#C8D9E6"
+BEIGE = "#F5EFEB"
+WHITE = "#FFFFFF"
 
 
 def initialize_session_state() -> None:
@@ -116,114 +119,110 @@ def format_latex_polynomial(
 
 
 def apply_custom_css() -> None:
-    """Inject editorial Didone serif typography, Black Cherry & Cream Vanilla palette, and smooth hover transitions."""
+    """Inject Didone serif typography, Navy/Teal/Sky Blue/Beige/White palette, generous spacing, and smooth hovers."""
     font_import = "@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600;6..96,700&display=swap');"
     serif_stack = '"Bodoni Moda", "Didot", "Bodoni MT", "Georgia", "Times New Roman", serif'
     css = f"""<style>
 {font_import}
 :root {{ color-scheme: light; --solar-serif: {serif_stack}; }}
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color: {CREAM_VANILLA} !important; color: {BLACK_CHERRY} !important; font-family: {serif_stack} !important; }}
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{ background-color: {BEIGE} !important; color: {NAVY} !important; font-family: {serif_stack} !important; }}
 [data-testid="stAppViewContainer"] h1, [data-testid="stAppViewContainer"] h2, [data-testid="stAppViewContainer"] h3, [data-testid="stAppViewContainer"] h4, [data-testid="stAppViewContainer"] p, [data-testid="stAppViewContainer"] label, [data-testid="stAppViewContainer"] button, [data-testid="stAppViewContainer"] input {{ font-family: {serif_stack}; }}
-header[data-testid="stHeader"] {{ background-color: {CREAM_VANILLA} !important; border-bottom: 1px solid rgba(93, 7, 3, 0.2); }}
-header[data-testid="stHeader"] button, header[data-testid="stHeader"] span, header[data-testid="stHeader"] svg {{ color: {BLACK_CHERRY} !important; fill: {BLACK_CHERRY} !important; transition: all 0.25s ease !important; }}
-header[data-testid="stHeader"] button:hover {{ background-color: rgba(93, 7, 3, 0.08) !important; border-radius: 8px !important; }}
-section[data-testid="stSidebar"] {{ background-color: {BLACK_CHERRY} !important; border-right: 1px solid rgba(238, 220, 200, 0.22); }}
-section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] h4, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span, section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{ color: {CREAM_VANILLA} !important; }}
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{ color: {CREAM_VANILLA} !important; opacity: 0.85; font-size: 0.86rem !important; }}
-section[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"], section[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"], section[data-testid="stSidebar"] [data-testid="stTickBarMin"], section[data-testid="stSidebar"] [data-testid="stTickBarMax"], section[data-testid="stSidebar"] [data-testid="stSlider"] small {{ color: {CREAM_VANILLA} !important; }}
-section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {{ background-color: {CREAM_VANILLA} !important; border-color: {CREAM_VANILLA} !important; transition: transform 0.22s ease, box-shadow 0.22s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"]:hover {{ transform: scale(1.22); box-shadow: 0 0 0 5px rgba(238, 220, 200, 0.28) !important; }}
-section[data-testid="stSidebar"] [data-testid="stSlider"] [data-baseweb="slider"] > div > div:first-child {{ background-color: rgba(238, 220, 200, 0.35) !important; }}
-section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: {CREAM_VANILLA} !important; font-weight: 700 !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInputContainer"], section[data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div {{ background-color: {CREAM_VANILLA} !important; border: 1px solid rgba(238, 220, 200, 0.6) !important; border-radius: 8px !important; transition: box-shadow 0.25s ease, border-color 0.25s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInput"] input {{ color: {BLACK_CHERRY} !important; background-color: {CREAM_VANILLA} !important; -webkit-text-fill-color: {BLACK_CHERRY} !important; font-family: {serif_stack} !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInput"] button {{ background-color: rgba(93, 7, 3, 0.12) !important; color: {BLACK_CHERRY} !important; border-color: rgba(93, 7, 3, 0.25) !important; transition: background-color 0.25s ease, transform 0.2s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {{ background-color: {BLACK_CHERRY} !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover svg {{ fill: {CREAM_VANILLA} !important; }}
-section[data-testid="stSidebar"] [data-testid="stNumberInput"] button svg {{ fill: {BLACK_CHERRY} !important; transition: fill 0.25s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stButton"] button {{ background-color: {CREAM_VANILLA} !important; color: {BLACK_CHERRY} !important; border: 1px solid {CREAM_VANILLA} !important; font-weight: 700 !important; letter-spacing: 0.04em !important; border-radius: 10px !important; padding: 0.55rem 1rem !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16) !important; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stButton"] button p {{ color: {BLACK_CHERRY} !important; font-family: {serif_stack} !important; transition: color 0.28s ease !important; }}
-section[data-testid="stSidebar"] [data-testid="stButton"] button:hover {{ background-color: {BLACK_CHERRY} !important; color: {CREAM_VANILLA} !important; border-color: {CREAM_VANILLA} !important; transform: translateY(-2px) !important; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28) !important; }}
-section[data-testid="stSidebar"] [data-testid="stButton"] button:hover p {{ color: {CREAM_VANILLA} !important; }}
-section[data-testid="stSidebar"] [data-testid="stButton"] button:active {{ transform: translateY(0px) !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important; }}
-section[data-testid="stSidebar"] hr {{ border-color: rgba(238, 220, 200, 0.28) !important; }}
-[data-testid="stMain"] [data-testid="stButton"] button {{ background-color: {BLACK_CHERRY} !important; color: {CREAM_VANILLA} !important; border: 1px solid {BLACK_CHERRY} !important; border-radius: 10px !important; letter-spacing: 0.04em !important; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease !important; }}
-[data-testid="stMain"] [data-testid="stButton"] button p {{ color: {CREAM_VANILLA} !important; transition: color 0.28s ease !important; }}
-[data-testid="stMain"] [data-testid="stButton"] button:hover {{ background-color: transparent !important; color: {BLACK_CHERRY} !important; transform: translateY(-2px) !important; box-shadow: 0 6px 14px rgba(93, 7, 3, 0.18) !important; }}
-[data-testid="stMain"] [data-testid="stButton"] button:hover p {{ color: {BLACK_CHERRY} !important; }}
-[data-testid="stMain"] [data-testid="stButton"] button:active {{ transform: translateY(0px) !important; }}
-[data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4, [data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label, [data-testid="stMain"] [data-testid="stWidgetLabel"] p {{ color: {BLACK_CHERRY} !important; }}
-[data-testid="stMain"] [data-testid="stCaptionContainer"] p {{ color: {BLACK_CHERRY} !important; opacity: 0.78; font-size: 0.86rem !important; }}
-[data-testid="stMain"] [data-testid="stSliderTickBarMin"], [data-testid="stMain"] [data-testid="stSliderTickBarMax"], [data-testid="stMain"] [data-testid="stTickBarMin"], [data-testid="stMain"] [data-testid="stTickBarMax"], [data-testid="stMain"] [data-testid="stSlider"] small {{ color: {BLACK_CHERRY} !important; }}
-[data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {{ background-color: {BLACK_CHERRY} !important; border-color: {BLACK_CHERRY} !important; transition: transform 0.22s ease, box-shadow 0.22s ease !important; }}
-[data-testid="stMain"] [data-testid="stSlider"] [role="slider"]:hover {{ transform: scale(1.22); box-shadow: 0 0 0 5px rgba(93, 7, 3, 0.18) !important; }}
-[data-testid="stMain"] [data-testid="stSlider"] [data-baseweb="slider"] > div > div:first-child {{ background-color: rgba(93, 7, 3, 0.28) !important; }}
-[data-testid="stMain"] [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: {BLACK_CHERRY} !important; font-weight: 700 !important; }}
-div[data-testid="stProgress"] > div > div > div > div {{ background-color: {BLACK_CHERRY} !important; transition: width 0.35s ease !important; }}
-div[data-testid="stProgress"] > div > div > div {{ background-color: rgba(93, 7, 3, 0.2) !important; }}
-[data-testid="stMetric"] {{ background: rgba(255, 255, 255, 0.38); border: 1px solid rgba(93, 7, 3, 0.22); border-radius: 10px; padding: 0.65rem 0.8rem; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, background-color 0.26s ease !important; }}
-[data-testid="stMetric"]:hover {{ transform: translateY(-2px); background: rgba(255, 255, 255, 0.56); box-shadow: 0 6px 14px rgba(93, 7, 3, 0.1); }}
-[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p, [data-testid="stMetricLabel"] div {{ color: {BLACK_CHERRY} !important; opacity: 0.8; font-weight: 700 !important; letter-spacing: 0.02em; }}
-[data-testid="stMetricValue"], [data-testid="stMetricValue"] div {{ color: {BLACK_CHERRY} !important; font-size: 1.32rem !important; font-weight: 700 !important; }}
-div[data-baseweb="select"] > div {{ background-color: {CREAM_VANILLA} !important; color: {BLACK_CHERRY} !important; border: 1px solid rgba(93, 7, 3, 0.38) !important; transition: border-color 0.25s ease, box-shadow 0.25s ease !important; }}
-div[data-baseweb="select"] > div:hover {{ border-color: {BLACK_CHERRY} !important; box-shadow: 0 3px 10px rgba(93, 7, 3, 0.12) !important; }}
-div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{ color: {BLACK_CHERRY} !important; fill: {BLACK_CHERRY} !important; }}
-[data-testid="stFileUploader"] section {{ background-color: rgba(255, 255, 255, 0.32) !important; border: 1px dashed rgba(93, 7, 3, 0.4) !important; color: {BLACK_CHERRY} !important; transition: background-color 0.25s ease, border-color 0.25s ease !important; }}
-[data-testid="stFileUploader"] section:hover {{ background-color: rgba(255, 255, 255, 0.55) !important; border-color: {BLACK_CHERRY} !important; }}
-[data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span {{ color: {BLACK_CHERRY} !important; }}
-code {{ background-color: rgba(93, 7, 3, 0.1) !important; color: {BLACK_CHERRY} !important; padding: 0.1rem 0.35rem !important; border-radius: 4px !important; }}
-[data-testid="stAlert"] {{ border-radius: 10px !important; background-color: rgba(255, 255, 255, 0.45) !important; border: 1px solid rgba(93, 7, 3, 0.28) !important; }}
-[data-testid="stAlert"] p, [data-testid="stAlert"] strong {{ color: {BLACK_CHERRY} !important; }}
-[data-testid="stCodeBlock"] pre, [data-testid="stCodeBlock"] code {{ background-color: rgba(255, 255, 255, 0.42) !important; color: {BLACK_CHERRY} !important; border: 1px solid rgba(93, 7, 3, 0.22) !important; }}
-.block-container {{ padding: 4.8rem 3.2rem 4rem 3.2rem !important; max-width: 1400px !important; }}
-.solar-header {{ display: flex; align-items: center; gap: 1.2rem; padding: 1.55rem 2rem; margin: 0 0 2.1rem 0; background: {BLACK_CHERRY}; border: 1px solid {BLACK_CHERRY}; border-radius: 16px; box-shadow: 0 4px 16px rgba(93, 7, 3, 0.16); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }}
-.solar-header:hover {{ box-shadow: 0 10px 26px rgba(93, 7, 3, 0.22); }}
-.solar-icon-box {{ width: 54px; height: 54px; border-radius: 13px; background: {CREAM_VANILLA}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.28s ease; }}
-.solar-header:hover .solar-icon-box {{ transform: rotate(12deg) scale(1.04); }}
-.solar-title {{ margin: 0; font-family: {serif_stack}; font-size: 2.05rem; font-weight: 700; letter-spacing: 0.05em; color: {CREAM_VANILLA}; line-height: 1.15; }}
-.solar-subtitle {{ margin: 0.3rem 0 0 0; font-family: {serif_stack}; font-size: 0.96rem; letter-spacing: 0.04em; color: {CREAM_VANILLA}; opacity: 0.88; font-weight: 400; }}
-.section-label {{ font-family: {serif_stack}; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.03em; color: {BLACK_CHERRY}; margin: 2.3rem 0 1.05rem 0; display: flex; align-items: center; gap: 0.6rem; }}
-.section-dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 50%; }}
-.kpi-card {{ background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(93, 7, 3, 0.2); border-radius: 16px; padding: 1.35rem 1.4rem; min-height: 158px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(93, 7, 3, 0.06); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.28s ease; }}
-.kpi-card:hover {{ transform: translateY(-3px); background: rgba(255, 255, 255, 0.68); box-shadow: 0 12px 24px rgba(93, 7, 3, 0.14); }}
-.kpi-solid {{ background: {BLACK_CHERRY}; border-color: {BLACK_CHERRY}; }}
-.kpi-solid:hover {{ background: #4A0502; box-shadow: 0 12px 24px rgba(93, 7, 3, 0.28); }}
-.kpi-solid .kpi-label, .kpi-solid .kpi-value, .kpi-solid .kpi-sub {{ color: {CREAM_VANILLA} !important; }}
-.kpi-cherry {{ border-top: 4px solid {BLACK_CHERRY}; }}
-.kpi-soft {{ border-top: 4px solid rgba(93, 7, 3, 0.55); }}
-.kpi-label {{ font-family: {serif_stack}; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: {BLACK_CHERRY}; opacity: 0.78; line-height: 1.35; }}
-.kpi-value {{ font-family: {serif_stack}; font-size: 1.72rem; font-weight: 700; color: {BLACK_CHERRY}; line-height: 1.2; margin: 0.55rem 0 0.35rem 0; }}
-.kpi-sub {{ font-family: {serif_stack}; font-size: 0.84rem; color: {BLACK_CHERRY}; opacity: 0.78; line-height: 1.3; }}
-.info-panel {{ background: rgba(255, 255, 255, 0.42); border: 1px solid rgba(93, 7, 3, 0.18); border-radius: 14px; padding: 1.35rem 1.55rem; margin: 0.6rem 0 1.1rem 0; box-shadow: 0 2px 8px rgba(93, 7, 3, 0.05); }}
-.info-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem 1.2rem; }}
-.info-stat-label {{ font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; color: {BLACK_CHERRY}; opacity: 0.72; font-weight: 700; }}
-.info-stat-val {{ font-size: 1.12rem; font-weight: 700; color: {BLACK_CHERRY}; margin-top: 0.15rem; }}
-.info-caption {{ font-size: 0.84rem; color: {BLACK_CHERRY}; opacity: 0.74; margin-top: 0.85rem; line-height: 1.45; }}
-[data-testid="stAlert"] {{ border-radius: 12px !important; background-color: rgba(255, 255, 255, 0.48) !important; border: 1px solid rgba(93, 7, 3, 0.25) !important; padding: 1.05rem 1.35rem !important; margin: 1.45rem 0 1.65rem 0 !important; }}
-[data-testid="stMetric"] {{ background: rgba(255, 255, 255, 0.44); border: 1px solid rgba(93, 7, 3, 0.2); border-radius: 12px; padding: 1.05rem 1.15rem; margin: 0.5rem 0 1rem 0; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, background-color 0.26s ease !important; }}
-[data-testid="stMetricValue"], [data-testid="stMetricValue"] div {{ color: {BLACK_CHERRY} !important; font-size: 1.45rem !important; font-weight: 700 !important; }}
+header[data-testid="stHeader"] {{ background-color: {BEIGE} !important; border-bottom: 1px solid {SKY_BLUE}; }}
+header[data-testid="stHeader"] button, header[data-testid="stHeader"] span, header[data-testid="stHeader"] svg {{ color: {NAVY} !important; fill: {NAVY} !important; transition: all 0.25s ease !important; }}
+header[data-testid="stHeader"] button:hover {{ background-color: {SKY_BLUE} !important; border-radius: 8px !important; }}
+section[data-testid="stSidebar"] {{ background-color: {NAVY} !important; border-right: 1px solid rgba(200, 217, 230, 0.25); }}
 section[data-testid="stSidebar"] > div:first-child {{ padding-top: 1.6rem !important; padding-left: 1.35rem !important; padding-right: 1.35rem !important; }}
+section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2, section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] h4, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span, section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{ color: {WHITE} !important; }}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {{ color: {SKY_BLUE} !important; font-size: 0.86rem !important; }}
 section[data-testid="stSidebar"] [data-testid="stSlider"] {{ margin-bottom: 0.9rem !important; }}
 section[data-testid="stSidebar"] [data-testid="stNumberInput"] {{ margin-bottom: 0.75rem !important; }}
-section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {{ width: 15px !important; height: 15px !important; background-color: {CREAM_VANILLA} !important; border: 2px solid {CREAM_VANILLA} !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important; }}
-div[data-testid="stExpander"] {{ background: rgba(255, 255, 255, 0.4) !important; border: 1px solid rgba(93, 7, 3, 0.22) !important; border-radius: 14px; margin-top: 1rem; margin-bottom: 0.6rem; box-shadow: 0 2px 6px rgba(93, 7, 3, 0.05); transition: box-shadow 0.25s ease, background-color 0.25s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"], section[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"], section[data-testid="stSidebar"] [data-testid="stTickBarMin"], section[data-testid="stSidebar"] [data-testid="stTickBarMax"], section[data-testid="stSidebar"] [data-testid="stSlider"] small {{ color: {SKY_BLUE} !important; }}
+section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"] {{ width: 15px !important; height: 15px !important; background-color: {WHITE} !important; border: 2px solid {SKY_BLUE} !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important; transition: transform 0.22s ease, box-shadow 0.22s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stSlider"] [role="slider"]:hover {{ transform: scale(1.22); box-shadow: 0 0 0 5px rgba(200, 217, 230, 0.32) !important; }}
+section[data-testid="stSidebar"] [data-testid="stSlider"] [data-baseweb="slider"] > div > div:first-child {{ background-color: {SKY_BLUE} !important; }}
+section[data-testid="stSidebar"] [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: {WHITE} !important; font-weight: 700 !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInputContainer"], section[data-testid="stSidebar"] [data-testid="stNumberInput"] > div > div {{ background-color: {WHITE} !important; border: 1px solid {SKY_BLUE} !important; border-radius: 8px !important; transition: box-shadow 0.25s ease, border-color 0.25s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInput"] input {{ color: {NAVY} !important; background-color: {WHITE} !important; -webkit-text-fill-color: {NAVY} !important; font-family: {serif_stack} !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInput"] button {{ background-color: {SKY_BLUE} !important; color: {NAVY} !important; border-color: {SKY_BLUE} !important; transition: background-color 0.25s ease, transform 0.2s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover {{ background-color: {TEAL} !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover svg {{ fill: {WHITE} !important; }}
+section[data-testid="stSidebar"] [data-testid="stNumberInput"] button svg {{ fill: {NAVY} !important; transition: fill 0.25s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stButton"] button {{ background-color: {WHITE} !important; color: {NAVY} !important; border: 1px solid {WHITE} !important; font-weight: 700 !important; letter-spacing: 0.04em !important; border-radius: 10px !important; padding: 0.55rem 1rem !important; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14) !important; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p {{ color: {NAVY} !important; font-family: {serif_stack} !important; transition: color 0.28s ease !important; }}
+section[data-testid="stSidebar"] [data-testid="stButton"] button:hover {{ background-color: {TEAL} !important; color: {WHITE} !important; border-color: {SKY_BLUE} !important; transform: translateY(-2px) !important; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24) !important; }}
+section[data-testid="stSidebar"] [data-testid="stButton"] button:hover p {{ color: {WHITE} !important; }}
+section[data-testid="stSidebar"] [data-testid="stButton"] button:active {{ transform: translateY(0px) !important; }}
+section[data-testid="stSidebar"] hr {{ border-color: rgba(200, 217, 230, 0.3) !important; }}
+[data-testid="stMain"] [data-testid="stButton"] button {{ background-color: {NAVY} !important; color: {WHITE} !important; border: 1px solid {NAVY} !important; border-radius: 10px !important; letter-spacing: 0.04em !important; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease !important; }}
+[data-testid="stMain"] [data-testid="stButton"] button p {{ color: {WHITE} !important; transition: color 0.28s ease !important; }}
+[data-testid="stMain"] [data-testid="stButton"] button:hover {{ background-color: {TEAL} !important; border-color: {TEAL} !important; color: {WHITE} !important; transform: translateY(-2px) !important; box-shadow: 0 6px 14px rgba(47, 65, 86, 0.2) !important; }}
+[data-testid="stMain"] [data-testid="stButton"] button:active {{ transform: translateY(0px) !important; }}
+[data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4, [data-testid="stMain"] p, [data-testid="stMain"] li, [data-testid="stMain"] label, [data-testid="stMain"] [data-testid="stWidgetLabel"] p {{ color: {NAVY} !important; }}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p {{ color: {TEAL} !important; font-size: 0.86rem !important; }}
+[data-testid="stMain"] [data-testid="stSliderTickBarMin"], [data-testid="stMain"] [data-testid="stSliderTickBarMax"], [data-testid="stMain"] [data-testid="stTickBarMin"], [data-testid="stMain"] [data-testid="stTickBarMax"], [data-testid="stMain"] [data-testid="stSlider"] small {{ color: {TEAL} !important; }}
+[data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {{ width: 15px !important; height: 15px !important; background-color: {NAVY} !important; border: 2px solid {NAVY} !important; transition: transform 0.22s ease, box-shadow 0.22s ease !important; }}
+[data-testid="stMain"] [data-testid="stSlider"] [role="slider"]:hover {{ transform: scale(1.22); box-shadow: 0 0 0 5px rgba(86, 124, 141, 0.24) !important; }}
+[data-testid="stMain"] [data-testid="stSlider"] [data-baseweb="slider"] > div > div:first-child {{ background-color: {TEAL} !important; }}
+[data-testid="stMain"] [data-testid="stSlider"] [data-testid="stThumbValue"] {{ color: {NAVY} !important; font-weight: 700 !important; }}
+div[data-testid="stProgress"] > div > div > div > div {{ background-color: {TEAL} !important; transition: width 0.35s ease !important; }}
+div[data-testid="stProgress"] > div > div > div {{ background-color: {SKY_BLUE} !important; }}
+[data-testid="stMetric"] {{ background: {WHITE}; border: 1px solid {SKY_BLUE}; border-radius: 12px; padding: 1.05rem 1.15rem; margin: 0.5rem 0 1rem 0; box-shadow: 0 2px 8px rgba(47, 65, 86, 0.05); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease !important; }}
+[data-testid="stMetric"]:hover {{ transform: translateY(-2px); box-shadow: 0 8px 16px rgba(47, 65, 86, 0.11); }}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p, [data-testid="stMetricLabel"] div {{ color: {TEAL} !important; font-weight: 700 !important; letter-spacing: 0.02em; }}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] div {{ color: {NAVY} !important; font-size: 1.45rem !important; font-weight: 700 !important; }}
+div[data-baseweb="select"] > div {{ background-color: {WHITE} !important; color: {NAVY} !important; border: 1px solid {SKY_BLUE} !important; transition: border-color 0.25s ease, box-shadow 0.25s ease !important; }}
+div[data-baseweb="select"] > div:hover {{ border-color: {TEAL} !important; box-shadow: 0 3px 10px rgba(47, 65, 86, 0.1) !important; }}
+div[data-baseweb="select"] span, div[data-baseweb="select"] svg {{ color: {NAVY} !important; fill: {NAVY} !important; }}
+[data-testid="stFileUploader"] section {{ background-color: {WHITE} !important; border: 1px dashed {TEAL} !important; color: {NAVY} !important; transition: background-color 0.25s ease, border-color 0.25s ease !important; }}
+[data-testid="stFileUploader"] section:hover {{ background-color: rgba(200, 217, 230, 0.25) !important; border-color: {NAVY} !important; }}
+[data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span {{ color: {NAVY} !important; }}
+code {{ background-color: rgba(200, 217, 230, 0.55) !important; color: {NAVY} !important; padding: 0.1rem 0.35rem !important; border-radius: 4px !important; }}
+[data-testid="stAlert"] {{ border-radius: 12px !important; background-color: {WHITE} !important; border: 1px solid {SKY_BLUE} !important; border-left: 4px solid {TEAL} !important; padding: 1.05rem 1.35rem !important; margin: 1.45rem 0 1.65rem 0 !important; }}
+[data-testid="stAlert"] p, [data-testid="stAlert"] strong {{ color: {NAVY} !important; }}
+[data-testid="stCodeBlock"] pre, [data-testid="stCodeBlock"] code {{ background-color: {WHITE} !important; color: {NAVY} !important; border: 1px solid {SKY_BLUE} !important; }}
+.block-container {{ padding: 4.8rem 3.2rem 4rem 3.2rem !important; max-width: 1400px !important; }}
+.solar-header {{ display: flex; align-items: center; gap: 1.2rem; padding: 1.55rem 2rem; margin: 0 0 2.1rem 0; background: {NAVY}; border: 1px solid {NAVY}; border-radius: 16px; box-shadow: 0 4px 16px rgba(47, 65, 86, 0.16); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }}
+.solar-header:hover {{ box-shadow: 0 10px 26px rgba(47, 65, 86, 0.22); }}
+.solar-icon-box {{ width: 54px; height: 54px; border-radius: 13px; background: {BEIGE}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.28s ease; }}
+.solar-header:hover .solar-icon-box {{ transform: rotate(12deg) scale(1.04); }}
+.solar-title {{ margin: 0; font-family: {serif_stack}; font-size: 2.05rem; font-weight: 700; letter-spacing: 0.05em; color: {WHITE}; line-height: 1.15; }}
+.solar-subtitle {{ margin: 0.3rem 0 0 0; font-family: {serif_stack}; font-size: 0.96rem; letter-spacing: 0.04em; color: {SKY_BLUE}; font-weight: 400; }}
+.section-label {{ font-family: {serif_stack}; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.03em; color: {NAVY}; margin: 2.3rem 0 1.05rem 0; display: flex; align-items: center; gap: 0.6rem; }}
+.section-dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 50%; }}
+.kpi-card {{ background: {WHITE}; border: 1px solid {SKY_BLUE}; border-radius: 16px; padding: 1.35rem 1.4rem; min-height: 158px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(47, 65, 86, 0.06); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }}
+.kpi-card:hover {{ transform: translateY(-3px); box-shadow: 0 12px 24px rgba(47, 65, 86, 0.14); }}
+.kpi-solid {{ background: {NAVY}; border-color: {NAVY}; }}
+.kpi-solid:hover {{ background: {TEAL}; border-color: {TEAL}; box-shadow: 0 12px 24px rgba(47, 65, 86, 0.26); }}
+.kpi-solid .kpi-label, .kpi-solid .kpi-sub {{ color: {SKY_BLUE} !important; }}
+.kpi-solid .kpi-value {{ color: {WHITE} !important; }}
+.kpi-teal {{ border-top: 4px solid {TEAL}; }}
+.kpi-sky {{ border-top: 4px solid {SKY_BLUE}; }}
+.kpi-label {{ font-family: {serif_stack}; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: {TEAL}; line-height: 1.35; }}
+.kpi-value {{ font-family: {serif_stack}; font-size: 1.72rem; font-weight: 700; color: {NAVY}; line-height: 1.2; margin: 0.55rem 0 0.35rem 0; }}
+.kpi-sub {{ font-family: {serif_stack}; font-size: 0.84rem; color: {TEAL}; line-height: 1.3; }}
+.info-panel {{ background: {WHITE}; border: 1px solid {SKY_BLUE}; border-radius: 14px; padding: 1.35rem 1.55rem; margin: 0.6rem 0 1.1rem 0; box-shadow: 0 2px 8px rgba(47, 65, 86, 0.05); }}
+.info-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem 1.2rem; }}
+.info-stat-label {{ font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.07em; color: {TEAL}; font-weight: 700; }}
+.info-stat-val {{ font-size: 1.12rem; font-weight: 700; color: {NAVY}; margin-top: 0.15rem; }}
+.info-caption {{ font-size: 0.84rem; color: {TEAL}; margin-top: 0.85rem; line-height: 1.45; }}
+div[data-testid="stExpander"] {{ background: {WHITE} !important; border: 1px solid {SKY_BLUE} !important; border-radius: 14px; margin-top: 1rem; margin-bottom: 0.6rem; box-shadow: 0 2px 6px rgba(47, 65, 86, 0.05); transition: box-shadow 0.25s ease !important; }}
 div[data-testid="stExpander"] summary {{ padding: 0.45rem 0.6rem !important; transition: background-color 0.25s ease !important; border-radius: 14px; }}
-div[data-testid="stExpander"] summary:hover {{ background-color: rgba(93, 7, 3, 0.06) !important; }}
-div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary p, div[data-testid="stExpander"] summary svg {{ font-family: {serif_stack} !important; font-weight: 700; letter-spacing: 0.02em; color: {BLACK_CHERRY} !important; fill: {BLACK_CHERRY} !important; }}
-div[data-testid="stExpander"] [data-testid="stExpanderDetails"] {{ background: transparent !important; color: {BLACK_CHERRY} !important; padding: 1.2rem 1.4rem 1.4rem 1.4rem !important; }}
-.katex {{ color: {BLACK_CHERRY} !important; }}
+div[data-testid="stExpander"] summary:hover {{ background-color: rgba(200, 217, 230, 0.3) !important; }}
+div[data-testid="stExpander"] summary, div[data-testid="stExpander"] summary p, div[data-testid="stExpander"] summary svg {{ font-family: {serif_stack} !important; font-weight: 700; letter-spacing: 0.02em; color: {NAVY} !important; fill: {NAVY} !important; }}
+div[data-testid="stExpander"] [data-testid="stExpanderDetails"] {{ background: {WHITE} !important; color: {NAVY} !important; padding: 1.2rem 1.4rem 1.4rem 1.4rem !important; }}
+.katex {{ color: {NAVY} !important; }}
 </style>"""
     st.markdown(css, unsafe_allow_html=True)
 
 
 def render_header() -> None:
-    """Render a compact Black Cherry header with a Cream Vanilla solar icon badge."""
+    """Render a spacious Navy header with a Beige solar icon badge."""
     html = (
         '<div class="solar-header">'
         '<div class="solar-icon-box">'
-        '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sun icon">'
-        f'<circle cx="12" cy="12" r="4.5" fill="{BLACK_CHERRY}"/>'
-        f'<path d="M12 2.2V4.5M12 19.5V21.8M5.07 5.07L6.7 6.7M17.3 17.3L18.93 18.93M2.2 12H4.5M19.5 12H21.8M5.07 18.93L6.7 17.3M17.3 6.7L18.93 5.07" stroke="{BLACK_CHERRY}" stroke-width="1.8" stroke-linecap="round"/>'
+        '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sun icon">'
+        f'<circle cx="12" cy="12" r="4.5" fill="{NAVY}"/>'
+        f'<path d="M12 2.2V4.5M12 19.5V21.8M5.07 5.07L6.7 6.7M17.3 17.3L18.93 18.93M2.2 12H4.5M19.5 12H21.8M5.07 18.93L6.7 17.3M17.3 6.7L18.93 5.07" stroke="{NAVY}" stroke-width="1.8" stroke-linecap="round"/>'
         '</svg>'
         '</div>'
         '<div>'
@@ -235,8 +234,8 @@ def render_header() -> None:
     st.markdown(html, unsafe_allow_html=True)
 
 
-def render_section_label(title: str, color: str = BLACK_CHERRY) -> None:
-    """Render a compact section title with a small Black Cherry dot."""
+def render_section_label(title: str, color: str = TEAL) -> None:
+    """Render a compact section title with a coloured dot."""
     html = (
         f'<div class="section-label">'
         f'<span class="section-dot" style="background:{color};"></span>'
@@ -250,9 +249,9 @@ def render_kpi_card(
     label: str,
     value: str,
     subtitle: str = "",
-    tone: str = "cherry",
+    tone: str = "teal",
 ) -> None:
-    """Render a rounded metric card using Black Cherry & Cream Vanilla."""
+    """Render an equal-height rounded metric card."""
     sub_html = f'<div class="kpi-sub">{subtitle}</div>' if subtitle else ""
     html = (
         f'<div class="kpi-card kpi-{tone}">'
@@ -357,22 +356,22 @@ def render_sidebar() -> dict:
 
 
 def _clean_axes(ax: plt.Axes) -> None:
-    """Apply clean, borderless chart styling in Black Cherry, Cream Vanilla, and serif fonts."""
+    """Apply clean, borderless chart styling in Navy, Teal, Sky Blue, and serif fonts."""
     plt.rcParams["font.family"] = "serif"
-    ax.set_facecolor(CREAM_VANILLA)
+    ax.set_facecolor(WHITE)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_color((93 / 255, 7 / 255, 3 / 255, 0.35))
-    ax.tick_params(axis="both", colors=BLACK_CHERRY, labelsize=9)
+    ax.spines["bottom"].set_color(SKY_BLUE)
+    ax.tick_params(axis="both", colors=NAVY, labelsize=9)
     ax.tick_params(axis="y", length=0)
-    ax.grid(axis="y", linestyle="--", linewidth=0.8, alpha=0.22, color=BLACK_CHERRY, zorder=0)
+    ax.grid(axis="y", linestyle="--", linewidth=0.8, alpha=0.85, color=SKY_BLUE, zorder=0)
 
 
 def make_solar_curve_figure(poly_result: dict) -> plt.Figure:
-    """Hourly solar power generation curve in Black Cherry & Cream Vanilla."""
+    """Hourly solar power generation curve in Navy, Sky Blue, and Teal."""
     fig, ax = plt.subplots(figsize=(9.2, 3.6), dpi=150)
-    fig.patch.set_facecolor(CREAM_VANILLA)
+    fig.patch.set_facecolor(WHITE)
     _clean_axes(ax)
 
     t_curve = poly_result["t_curve"]
@@ -380,12 +379,12 @@ def make_solar_curve_figure(poly_result: dict) -> plt.Figure:
     peak_t = poly_result["peak_time"]
     peak_p = poly_result["peak_power_kw"]
 
-    ax.plot(t_curve, p_curve, color=BLACK_CHERRY, linewidth=2.8, label="Power P(t)", zorder=3)
-    ax.fill_between(t_curve, p_curve, color=BLACK_CHERRY, alpha=0.14, zorder=2)
+    ax.plot(t_curve, p_curve, color=NAVY, linewidth=2.8, label="Power P(t)", zorder=3)
+    ax.fill_between(t_curve, p_curve, color=SKY_BLUE, alpha=0.52, zorder=2)
 
     # Peak point
     if poly_result["daylight_start"] <= peak_t <= poly_result["daylight_end"]:
-        ax.scatter([peak_t], [peak_p], color=BLACK_CHERRY, edgecolor=CREAM_VANILLA, linewidth=1.8, s=82, zorder=5)
+        ax.scatter([peak_t], [peak_p], color=NAVY, edgecolor=WHITE, linewidth=1.8, s=82, zorder=5)
         ax.annotate(
             f"Peak: {peak_p:.2f} kW\n({format_hour(peak_t)})",
             xy=(peak_t, peak_p),
@@ -394,7 +393,7 @@ def make_solar_curve_figure(poly_result: dict) -> plt.Figure:
             ha="center",
             fontsize=8.5,
             fontweight="bold",
-            color=BLACK_CHERRY,
+            color=NAVY,
         )
 
     # Zero-power roots inside [0, 24]
@@ -403,9 +402,8 @@ def make_solar_curve_figure(poly_result: dict) -> plt.Figure:
         ax.scatter(
             visible_roots,
             [0.0] * len(visible_roots),
-            color=BLACK_CHERRY,
-            alpha=0.72,
-            edgecolor=CREAM_VANILLA,
+            color=TEAL,
+            edgecolor=WHITE,
             linewidth=1.6,
             s=70,
             zorder=5,
@@ -421,28 +419,28 @@ def make_solar_curve_figure(poly_result: dict) -> plt.Figure:
                 ha="center",
                 fontsize=8,
                 fontweight="bold",
-                color=BLACK_CHERRY,
+                color=TEAL,
             )
 
-    ax.set_title("Hourly Solar Generation Curve", fontsize=11.5, fontweight="bold", color=BLACK_CHERRY, pad=10, loc="left")
-    ax.set_xlabel("Time of Day (hours)", fontsize=9.5, color=BLACK_CHERRY, labelpad=6)
-    ax.set_ylabel("Power (kW)", fontsize=9.5, color=BLACK_CHERRY)
+    ax.set_title("Hourly Solar Generation Curve", fontsize=11.5, fontweight="bold", color=NAVY, pad=10, loc="left")
+    ax.set_xlabel("Time of Day (hours)", fontsize=9.5, color=NAVY, labelpad=6)
+    ax.set_ylabel("Power (kW)", fontsize=9.5, color=NAVY)
     ax.set_xlim(max(0.0, float(t_curve.min()) - 0.8), min(24.0, float(t_curve.max()) + 0.8))
     ax.set_ylim(0, max(float(p_curve.max()) * 1.32, 1.0))
-    ax.legend(frameon=False, fontsize=8.5, loc="upper right", labelcolor=BLACK_CHERRY)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right", labelcolor=NAVY)
     fig.tight_layout()
     return fig
 
 
 def make_demand_vs_generation_figure(daily_demand: float, daily_generation: float) -> plt.Figure:
-    """Energy demand vs generation bar chart in Black Cherry tonal pair."""
+    """Energy demand vs generation bar chart in Sky Blue and Teal."""
     fig, ax = plt.subplots(figsize=(5.6, 3.5), dpi=150)
-    fig.patch.set_facecolor(CREAM_VANILLA)
+    fig.patch.set_facecolor(WHITE)
     _clean_axes(ax)
 
     labels = ["Daily Demand", "Daily Generation"]
     values = [daily_demand, daily_generation]
-    colors = [(93 / 255, 7 / 255, 3 / 255, 0.45), BLACK_CHERRY]
+    colors = [SKY_BLUE, TEAL]
 
     bars = ax.bar(labels, values, color=colors, width=0.5, zorder=3)
     max_val = max(values) if values else 1.0
@@ -457,19 +455,19 @@ def make_demand_vs_generation_figure(daily_demand: float, daily_generation: floa
             va="bottom",
             fontsize=9.2,
             fontweight="bold",
-            color=BLACK_CHERRY,
+            color=NAVY,
         )
 
-    ax.set_title("Daily Demand vs Generation", fontsize=11, fontweight="bold", color=BLACK_CHERRY, pad=10, loc="left")
-    ax.set_ylabel("Energy (kWh/day)", fontsize=9.2, color=BLACK_CHERRY)
+    ax.set_title("Daily Demand vs Generation", fontsize=11, fontweight="bold", color=NAVY, pad=10, loc="left")
+    ax.set_ylabel("Energy (kWh/day)", fontsize=9.2, color=NAVY)
     fig.tight_layout()
     return fig
 
 
 def make_monthly_savings_figure(monthly_savings: float, annual_savings: float) -> plt.Figure:
-    """Estimated savings growth chart in progressive Black Cherry shades."""
+    """Estimated savings growth chart progressing through Sky Blue, Teal, and Navy."""
     fig, ax = plt.subplots(figsize=(5.6, 3.5), dpi=150)
-    fig.patch.set_facecolor(CREAM_VANILLA)
+    fig.patch.set_facecolor(WHITE)
     _clean_axes(ax)
 
     labels = ["1 Month", "3 Months", "6 Months", "1 Year"]
@@ -480,10 +478,10 @@ def make_monthly_savings_figure(monthly_savings: float, annual_savings: float) -
         annual_savings,
     ]
     bar_colors = [
-        (93 / 255, 7 / 255, 3 / 255, 0.32),
-        (93 / 255, 7 / 255, 3 / 255, 0.54),
-        (93 / 255, 7 / 255, 3 / 255, 0.77),
-        BLACK_CHERRY,
+        SKY_BLUE,
+        (86 / 255, 124 / 255, 141 / 255, 0.65),
+        TEAL,
+        NAVY,
     ]
 
     bars = ax.bar(labels, values, color=bar_colors, width=0.52, zorder=3)
@@ -499,11 +497,11 @@ def make_monthly_savings_figure(monthly_savings: float, annual_savings: float) -
             va="bottom",
             fontsize=8.6,
             fontweight="bold",
-            color=BLACK_CHERRY,
+            color=NAVY,
         )
 
-    ax.set_title("Estimated Savings Growth", fontsize=11, fontweight="bold", color=BLACK_CHERRY, pad=10, loc="left")
-    ax.set_ylabel("Savings (₹)", fontsize=9.2, color=BLACK_CHERRY)
+    ax.set_title("Estimated Savings Growth", fontsize=11, fontweight="bold", color=NAVY, pad=10, loc="left")
+    ax.set_ylabel("Savings (₹)", fontsize=9.2, color=NAVY)
     fig.tight_layout()
     return fig
 
@@ -511,25 +509,25 @@ def make_monthly_savings_figure(monthly_savings: float, annual_savings: float) -
 def make_actual_vs_predicted_figure(df: pd.DataFrame, fit_result: dict) -> plt.Figure:
     """Actual vs Least-Squares Predicted graph inside Mathematical Analysis expander."""
     fig, ax = plt.subplots(figsize=(8.2, 3.3), dpi=150)
-    fig.patch.set_facecolor(CREAM_VANILLA)
+    fig.patch.set_facecolor(WHITE)
     _clean_axes(ax)
 
     ax.scatter(
         df["Hour"],
         df["Solar_Power_kW"],
-        color=(93 / 255, 7 / 255, 3 / 255, 0.58),
-        edgecolor=CREAM_VANILLA,
+        color=TEAL,
+        edgecolor=WHITE,
         linewidth=1.3,
         s=66,
         zorder=4,
         label="Actual CSV Data",
     )
-    ax.plot(fit_result["t_smooth"], fit_result["p_smooth"], color=BLACK_CHERRY, linewidth=2.6, zorder=3, label="Least-Squares Fit")
+    ax.plot(fit_result["t_smooth"], fit_result["p_smooth"], color=NAVY, linewidth=2.6, zorder=3, label="Least-Squares Fit")
 
-    ax.set_title("Actual vs Predicted Solar Power", fontsize=11, fontweight="bold", color=BLACK_CHERRY, pad=10, loc="left")
-    ax.set_xlabel("Hour of Day", fontsize=9.2, color=BLACK_CHERRY)
-    ax.set_ylabel("Power (kW)", fontsize=9.2, color=BLACK_CHERRY)
-    ax.legend(frameon=False, fontsize=8.5, loc="upper right", labelcolor=BLACK_CHERRY)
+    ax.set_title("Actual vs Predicted Solar Power", fontsize=11, fontweight="bold", color=NAVY, pad=10, loc="left")
+    ax.set_xlabel("Hour of Day", fontsize=9.2, color=NAVY)
+    ax.set_ylabel("Power (kW)", fontsize=9.2, color=NAVY)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper right", labelcolor=NAVY)
     fig.tight_layout()
     return fig
 
@@ -573,28 +571,28 @@ def main() -> None:
     )
 
     # 3. Key Result Cards (5 equal-height cards with generous spacing)
-    render_section_label("Key Results", BLACK_CHERRY)
+    render_section_label("Key Results", TEAL)
     k1, k2, k3, k4, k5 = st.columns(5, gap="medium")
     with k1:
         render_kpi_card(
             "Solar Capacity",
             format_number(energy["capacity_kw"], "kW"),
             f"{inputs['num_panels']} × {int(inputs['panel_wattage'])} W",
-            tone="cherry",
+            tone="teal",
         )
     with k2:
         render_kpi_card(
             "Daily Energy",
             format_number(energy["daily_kwh"], "kWh"),
             f"{format_number(energy['monthly_kwh'], 'kWh/mo')}",
-            tone="soft",
+            tone="sky",
         )
     with k3:
         render_kpi_card(
             "Recommended Panels",
             f"{optimizer['required_panels']} panels",
             f"{format_number(optimizer['required_capacity_kw'], 'kW')} needed",
-            tone="cherry",
+            tone="teal",
         )
     with k4:
         render_kpi_card(
@@ -613,7 +611,7 @@ def main() -> None:
             "Payback Period",
             payback_text,
             f"Cost: {format_inr(inputs['installation_cost'])}",
-            tone="soft",
+            tone="sky",
         )
 
     # Demand status banner (green if met, orange warning if not)
@@ -685,7 +683,7 @@ def main() -> None:
         )
 
     # 4. Solar Generation Graph (Quadratic Polynomial Model)
-    render_section_label("Solar Generation Predictor", BLACK_CHERRY)
+    render_section_label("Solar Generation Predictor", NAVY)
     sl1, sl2, sl3 = st.columns(3, gap="large")
     with sl1:
         a_coef = st.slider("Coefficient a (t²)", min_value=-0.50, max_value=0.10, step=0.005, key="poly_a")
@@ -722,7 +720,7 @@ def main() -> None:
             st.caption(f"Discriminant Δ = b² − 4ac = {poly_result['discriminant']:.3f}")
 
     # 5. Energy & Savings Graphs
-    render_section_label("Energy & Savings Overview", BLACK_CHERRY)
+    render_section_label("Energy & Savings Overview", TEAL)
     g1, g2 = st.columns(2, gap="large")
     with g1:
         fig_energy = make_demand_vs_generation_figure(
@@ -741,7 +739,7 @@ def main() -> None:
         plt.close(fig_savings)
 
     # 6. Expandable Linear Algebra Sections
-    render_section_label("Linear Algebra & Polynomial Lab", BLACK_CHERRY)
+    render_section_label("Linear Algebra & Polynomial Lab", NAVY)
 
     with st.expander("Mathematical Analysis (Matrix & Least Squares)"):
         st.write(
